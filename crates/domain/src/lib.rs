@@ -94,7 +94,7 @@ id_type!(UserId, "user id", "u_");
 id_type!(ChannelId, "channel id", "c_");
 id_type!(NoticeId, "notice id", "n_");
 
-const MAX_ID_BODY: usize = 32;
+const MAX_ID_BODY: usize = 13;
 
 fn validate_id(kind: &'static str, prefix: &str, raw: &str) -> Result<(), DomainError> {
     if raw.is_empty() {
