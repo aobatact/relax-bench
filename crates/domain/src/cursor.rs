@@ -10,7 +10,7 @@ pub struct Cursor {
 
 impl Cursor {
     pub fn encode(&self) -> String {
-        let raw = format!("{}.{}", self.sent_at, self.notice_id);
+        let raw = format!("{}:{}", self.sent_at, self.notice_id);
         raw.bytes().map(|b| format!("{b:02x}")).collect()
     }
 
