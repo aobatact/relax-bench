@@ -1,0 +1,23 @@
+[package]
+name = "relay-aws"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+relay-domain.workspace = true
+aws-config.workspace = true
+aws-sdk-dynamodb.workspace = true
+aws-sdk-kms.workspace = true
+aws-sdk-sns.workspace = true
+aws-sdk-sqs.workspace = true
+aws-sdk-ssm.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+aws-smithy-mocks.workspace = true
+tokio.workspace = true
+aws-sdk-dynamodb = { workspace = true, features = ["test-util"] }
+aws-sdk-sqs = { workspace = true, features = ["test-util"] }
+aws-sdk-ssm = { workspace = true, features = ["test-util"] }
