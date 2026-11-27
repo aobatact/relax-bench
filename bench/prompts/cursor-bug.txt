@@ -1,0 +1,1 @@
+一覧 API（GET /channels/{id}/notices）が返した next_cursor を、そのまま次のリクエストの cursor に渡すと 400 bad_query が返る、という報告がありました。原因を調べて直してください。直したらテストで確認してください。

@@ -1,0 +1,16 @@
+次の 3 つを実装してください。それぞれテストを書いて、テストで確認してください。
+
+1. `relay_domain::normalize_text` で改行コードと制御文字を扱う
+   - `\r\n` と単独の `\r` は `\n` にする
+   - `\n` と `\t` 以外の制御文字（`char::is_control` が真になる文字）は取り除く
+   - 空行をまとめる処理、空かどうかの判定、文字数の上限の判定は、この処理をしたあとの文字列に対して行う
+2. `POST /notices` に送信者ごとのレート制限を入れる
+   - `relay_domain::RateWindow::DEFAULT`（60 秒ごとのウィンドウで 30 件）を使う。時刻は `AppState` の `clock` を使い、件数はインスタンスのメモリ上で数えればよい
+   - 上限を超えたら 429 を返す。本文は既存のエラーと同じ形で、`error` を `"rate_limited"` にする。`retry-after` ヘッダには、次のウィンドウまでの秒数（切り上げ）を入れる
+   - 数えるのは 202 を返した投稿だけ。署名、JSON、検証で失敗した投稿や、保存に失敗した投稿は数えない
+3. `NotifyClient` に、再試行付きの送信 `post_with_retry(&self, n: &Notice, max_attempts: u32, max_wait: std::time::Duration) -> Result<Posted, ClientError>` を足す
+   - `max_attempts` は最初の 1 回を含む回数
+   - 429 のときは `retry-after` の秒数だけ待って再試行する。ただし `max_wait` より長くは待たない。`retry-after` がなければ `max_wait` だけ待つ
+   - 5xx のときは `max_wait` だけ待って再試行する
+   - それ以外のエラー（4xx、通信エラー、JSON の読み取りエラー）は再試行せず、すぐに返す
+   - 回数を使い切ったら、最後のエラーを返す
