@@ -1,0 +1,22 @@
+[package]
+name = "relay-test-util"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# テスト専用のクレート。ほかのクレートからは dev-dependencies としてだけ使う。
+[dependencies]
+relay-domain.workspace = true
+relay-crypto.workspace = true
+relay-model.workspace = true
+relay-auth.workspace = true
+aws-sdk-dynamodb = { workspace = true, features = ["test-util"] }
+aws-sdk-sqs = { workspace = true, features = ["test-util"] }
+aws-smithy-mocks.workspace = true
+lambda_http.workspace = true
+serde_json.workspace = true
+wiremock.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+reqwest.workspace = true
