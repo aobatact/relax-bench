@@ -18,6 +18,7 @@ Claude Code の開発ループで、テストの実行に [Relax](https://github
 | `cursor-bug` | 一覧 API のカーソルにバグを入れたもの（`bench/prompts/cursor-bug.txt`） |
 | `large-features` | 約 2.5 万行、16 クレートに大きくしたワークスペース。機能追加の課題の開始時点 |
 | `large-features-relax-v6.3` | `large-features` に、Relax 用の CLAUDE.md（v6.3）と補助スクリプトを足したもの |
+| `large-features-relax-v6.4` | `large-features-relax-v6.3` に、最後に `cargo test --workspace` で全体を確かめる指示を足したもの |
 | `large-features-cargo` | `large-features` に、大きいワークスペース用の cargo の CLAUDE.md を足したもの |
 
 CLAUDE.md なしで cargo を使う試行は、`features`、`large-features`、`id-bug`、`cursor-bug` をそのまま使います。
