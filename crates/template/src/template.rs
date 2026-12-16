@@ -109,7 +109,7 @@ mod tests {
     #[test]
     fn filters_in_templates() {
         assert_eq!(render("{{ channel.name | upper }}"), "OPS");
-        assert_eq!(render("{{ notice.text | truncate(6) }}"), "Disk …");
+        assert_eq!(render("{{ notice.text | truncate(6) }}"), "Disk…");
         assert_eq!(render("{{ notice.tags | join('+') | upper }}"), "DB+PROD");
         assert_eq!(render("{{ notice.tags | length }}"), "2");
         assert_eq!(render("{{ notice.sent_at | date('%Y-%m-%d %H:%M', '+09:00') }}"), "2024-02-29 21:34");
@@ -119,7 +119,7 @@ mod tests {
     #[test]
     fn filter_arguments_can_be_variables() {
         assert_eq!(render("{{ notice.missing | default(channel.name) }}"), "ops");
-        assert_eq!(render("{{ notice.text | truncate(notice.count, '') }}"), "Dis");
+        assert_eq!(render("{{ notice.tags | join('') | truncate(notice.count, '') }}"), "dbp");
     }
 
     #[test]

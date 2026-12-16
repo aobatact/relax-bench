@@ -226,8 +226,8 @@ mod tests {
     fn email_subject_is_truncated_to_one_line() {
         let text = format!("{}\n{}", "a".repeat(40), "b".repeat(40));
         let subject = render(NoticeKind::Text, &text, Target::Email).subject.unwrap();
-        assert_eq!(subject.chars().count(), "[ops-alerts] ".chars().count() + 60);
-        assert!(subject.ends_with('…'));
+        // 改行は空白になり、語の途中では切らない
+        assert_eq!(subject, format!("[ops-alerts] {}…", "a".repeat(40)));
         assert!(!subject.contains('\n'));
     }
 

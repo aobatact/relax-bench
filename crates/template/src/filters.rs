@@ -193,6 +193,8 @@ fn arg_usize(v: &Value) -> Option<usize> {
 }
 
 /// 文字数で切り詰める。切ったときは `suffix` を含めて `max` 文字に収める。
+///
+/// 空白で区切られた文は、語の途中で切らないように、切る位置を直前の空白まで戻す。
 pub(crate) fn truncate(s: &str, max: usize, suffix: &str) -> String {
     if s.chars().count() <= max {
         return s.to_string();
@@ -201,7 +203,15 @@ pub(crate) fn truncate(s: &str, max: usize, suffix: &str) -> String {
     if suffix_len >= max {
         return suffix.chars().take(max).collect();
     }
-    let mut out: String = s.chars().take(max - suffix_len).collect();
+    let keep = max - suffix_len;
+    let mut out: String = s.chars().take(keep).collect();
+    let cut_inside_word = !s.chars().nth(keep).is_some_and(char::is_whitespace);
+    if s.contains(char::is_whitespace) && cut_inside_word {
+        while !out.ends_with(char::is_whitespace) {
+            out.pop();
+        }
+    }
+    out.truncate(out.trim_end().len());
     out.push_str(suffix);
     out
 }
@@ -380,6 +390,13 @@ mod tests {
         assert_eq!(apply("truncate", json!("short"), &[json!(5)]), Ok(json!("short")));
         assert_eq!(apply("truncate", json!("abcdef"), &[json!(5), json!("...")]), Ok(json!("ab...")));
         assert_eq!(apply("truncate", json!("abcdef"), &[json!(2), json!("...")]), Ok(json!("..")));
+    }
+
+    #[test]
+    fn truncate_keeps_words_whole() {
+        assert_eq!(apply("truncate", json!("disk usage is high"), &[json!(12)]), Ok(json!("disk usage…")));
+        assert_eq!(apply("truncate", json!("disk usage is high"), &[json!(11)]), Ok(json!("disk usage…")));
+        assert_eq!(apply("truncate", json!("disk usage is high"), &[json!(14), json!("...")]), Ok(json!("disk usage...")));
     }
 
     #[test]
