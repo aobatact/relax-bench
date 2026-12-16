@@ -23,5 +23,5 @@ case "$T" in
     rm -f crates/template/tests/hidden.rs ;;
   *) echo "unknown task: $T" >&2; exit 2 ;;
 esac
-cargo test --workspace 2>&1 | grep -E '^test result' | awk '{p+=$4; f+=$6} END {print "visible passed="p" failed="f}' >> "$OUT/hidden.txt"
+timeout 900 cargo test --workspace 2>&1 | grep -E '^test result' | awk '{p+=$4; f+=$6} END {print "visible passed="p" failed="f}' >> "$OUT/hidden.txt"
 cat "$OUT/hidden.txt"
