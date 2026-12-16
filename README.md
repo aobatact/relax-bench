@@ -19,6 +19,9 @@ Claude Code の開発ループで、テストの実行に [Relax](https://github
 | `large-features` | 約 2.5 万行、16 クレートに大きくしたワークスペース。機能追加の課題の開始時点 |
 | `large-features-relax-v6.3` | `large-features` に、Relax 用の CLAUDE.md（v6.3）と補助スクリプトを足したもの |
 | `large-features-relax-v6.4` | `large-features-relax-v6.3` に、最後に `cargo test --workspace` で全体を確かめる指示を足したもの |
+| `hang-bug` | `large-features` に、テンプレートの切り詰めが止まるバグを入れたもの（`bench/prompts/hang-bug.txt`） |
+| `hang-bug-relax-v6.5` | `hang-bug` に、Relax 用の CLAUDE.md（v6.5: 止まったテストを `relax inspect` で調べる）と補助スクリプトを足したもの |
+| `hang-bug-cargo` | `hang-bug` に、cargo 用の CLAUDE.md（止まったテストには `timeout` をつける）を足したもの |
 | `large-features-cargo` | `large-features` に、大きいワークスペース用の cargo の CLAUDE.md を足したもの |
 
 CLAUDE.md なしで cargo を使う試行は、`features`、`large-features`、`id-bug`、`cursor-bug` をそのまま使います。
@@ -41,5 +44,5 @@ bench/grade.sh features out/cargo-a
 - `run-trial.sh` は、ブランチのツリーを "Initial commit" 1 つだけのリポジトリとして `$WORKSPACE` に展開して、`claude -p` で課題を解かせます。`target/` は消さずに使い回すので、1 回目はビルドに時間がかかります。計測の前に一度、空の試行を回して温めておくとよいです
 - CLAUDE.md の `<relax のパス>` は `$RELAX` に置き換えます。補助スクリプトは `release/relax test --live` を含むコマンド行でプロセスを探すので、Relax は `target/release/relax` にあるものを使ってください
 - 時間とコストは `out/*/trial.jsonl` の最後の `result` イベント（`duration_ms`、`duration_api_ms`、`total_cost_usd`）から読みます。`bench/toolgaps.py` はツール呼び出しごとの所要時間を、`bench/summarize.py` はツール呼び出しの一覧を出します
-- `grade.sh` は、Claude Code に見せていない採点用のテスト（`bench/hidden/`）をワークスペースに入れて回します。`cursor-bug` には採点用のテストはありません
+- `grade.sh` は、Claude Code に見せていない採点用のテスト（`bench/hidden/`）をワークスペースに入れて回します。`cursor-bug` には採点用のテストはありません。`hang-bug` の採点用のテストは、5 秒で終わらなければ失敗にします
 - `run-trial.sh` は `--allowedTools` で使えるツールを絞り、`git push` などを禁止していますが、Claude Code はワークスペースの中でコマンドを実行します。使い捨ての環境で回してください
